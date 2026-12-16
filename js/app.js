@@ -44,9 +44,10 @@
     select.value=account;
   }
   function showPage(page) {
+    if (page !== "ledger" && history.state?.passbookLedger) history.replaceState(null,"",location.href);
     document.querySelectorAll(".page").forEach(el=>el.classList.toggle("active",el.id==="page-"+page));
     document.querySelectorAll(".nav-link").forEach(el=>{
-      const active=el.dataset.page===page;
+      const active=el.dataset.page===(page==="ledger"?"home":page);
       el.classList.toggle("active",active);
       if (active) el.setAttribute("aria-current","page"); else el.removeAttribute("aria-current");
     });
@@ -528,6 +529,17 @@
     if (!Bank.state.timer && account!=="all") $("timerReader").value=account;
   });
   document.querySelectorAll(".nav-link").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+  $("openLedger").addEventListener("click",()=>{
+    if (!history.state?.passbookLedger) history.pushState({passbookLedger:true},"",location.href);
+    showPage("ledger");
+  });
+  $("ledgerBack").addEventListener("click",()=>{
+    if (history.state?.passbookLedger) history.back(); else showPage("home");
+  });
+  window.addEventListener("popstate",()=>{
+    if (history.state?.passbookLedger) showPage("ledger");
+    else if ($("page-ledger").classList.contains("active")) showPage("home");
+  });
   $("viewAll").addEventListener("click",()=>showPage("shelf"));
   $("addHome").addEventListener("click",()=>openBook());
   $("addShelf").addEventListener("click",()=>openBook());
@@ -616,6 +628,7 @@
     finally { e.target.value=""; }
   });
   render();
+  if (history.state?.passbookLedger) showPage("ledger");
   if ("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost" || location.hostname==="127.0.0.1"))
     navigator.serviceWorker.register("./service-worker.js").catch(e=>console.warn("离线服务注册失败",e));
 })();
