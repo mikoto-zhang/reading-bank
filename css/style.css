@@ -213,7 +213,9 @@ textarea:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   .passbook-table { font-size: 12px; }
   .passbook-table th, .passbook-table td { padding: 10px 5px; }
 }
-.balance-open { position: absolute; inset: 0; z-index: 1; border: 0; background: transparent; color: #fffdf7; display: flex; align-items: flex-end; justify-content: flex-end; padding: 18px 20px; border-radius: inherit; }
+#page-ledger:target { display: block; }
+.shell:has(#page-ledger:target) .page:not(#page-ledger) { display: none; }
+.balance-open { text-decoration: none; position: absolute; inset: 0; z-index: 1; border: 0; background: transparent; color: #fffdf7; display: flex; align-items: flex-end; justify-content: flex-end; padding: 18px 20px; border-radius: inherit; }
 .balance-open span { font-size: 13px; font-weight: 650; background: #ffffff20; border: 1px solid #ffffff55; border-radius: 20px; padding: 6px 10px; }
 .balance-open:focus-visible { outline: 3px solid #e1bc72; outline-offset: -5px; }
 .balance-card .add-button { z-index: 2; }
