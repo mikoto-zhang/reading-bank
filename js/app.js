@@ -80,6 +80,37 @@
     if (!list.length) recent.append(make("p","empty","还没有阅读记录，试试存入一本书。"));
     renderLedger(list);
   }
+  function cancelRecord(e, afterDelete) {
+    const readers=readerNames(e);
+    if (!window.confirm("确认取消《"+e.title+"》在 "+formatDate(e.date)+" 的这条阅读记录？\n读者："+readers+"。记录及感想将删除，余额和统计会重新计算。")) return;
+    safe(()=>{
+      Bank.deleteEntry(e.id);
+      if (afterDelete) afterDelete();
+      render();
+      toast("已取消这条阅读记录。");
+    });
+  }
+  function cancelButton(e, afterDelete) {
+    const button=make("button","text-button delete-button","取消记录");
+    button.type="button";
+    button.addEventListener("click",()=>cancelRecord(e,afterDelete));
+    return button;
+  }
+  function showBookRecords(book) {
+    const dialog=make("dialog","record-dialog"), heading=make("div","dialog-heading");
+    const close=make("button","close","关闭"); close.type="button";
+    close.addEventListener("click",()=>dialog.close());
+    heading.append(make("h2","","《"+book.title+"》的阅读记录"),close);
+    dialog.append(heading,make("p","muted","请选择需要取消的那一次阅读。"));
+    for (const e of entries().filter(item=>Bank.workKey(item)===Bank.workKey(book))) {
+      const row=make("div","entry ledger-row"), info=make("div");
+      info.append(make("strong","",formatDate(e.date)),make("small","",readerNames(e)+" · "+money(e.price,e.currency)));
+      row.append(info,cancelButton(e,()=>dialog.close()));
+      dialog.append(row);
+    }
+    dialog.addEventListener("close",()=>dialog.remove(),{once:true});
+    document.body.append(dialog); dialog.showModal();
+  }
   function renderLedger(list) {
     const ledger=$("ledgerEntries"), credits=Bank.credits(account), byEntry=new Map(), running=new Map(), sums={};
     for (const c of credits) byEntry.set(c.entryId,(byEntry.get(c.entryId)||0)+Math.round(c.price*100));
@@ -96,7 +127,7 @@
         " · 余额 "+money(running.get(e.id),e.currency)));
       const edit=make("button","outline-button","编辑");
       edit.type="button"; edit.addEventListener("click",()=>openBook(e,true));
-      actions.append(edit); row.append(info,actions); ledger.append(row);
+      actions.append(edit,cancelButton(e)); row.append(info,actions); ledger.append(row);
     }
   }
   function coverFor(e) {
@@ -124,8 +155,10 @@
       repeat.type="button"; repeat.addEventListener("click",()=>openBook(e));
       const findCover=make("button","text-button","查找封面");
       findCover.type="button"; findCover.addEventListener("click",()=>openCover(e));
+      const records=make("button","text-button","查看 / 取消记录");
+      records.type="button"; records.addEventListener("click",()=>showBookRecords(e));
       card.append(coverFor(e),make("h3","",e.title),make("small","",e.author+" · "+(e.category||"其他")),
-        make("span","amount",money(e.price,e.currency)),repeat,findCover);
+        make("span","amount",money(e.price,e.currency)),repeat,findCover,records);
       grid.append(card);
     }
     if (!grid.childElementCount) grid.append(make("p","empty","没有找到书籍。"));
