@@ -8,7 +8,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./icons/icon-180.png">
   <link rel="icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/style.css?v=7">
   <title>思齐的知识银行</title>
 </head>
 <body>
@@ -42,7 +42,7 @@
           <div class="balance-content"><p class="card-kicker">累计知识储蓄</p><div id="balances" class="balances"></div>
             <p class="balance-note">按已读图书定价累计 · 各币种分别计算</p>
           </div>
-          <button class="balance-open" id="openLedger" type="button" aria-label="查看银行存折明细"><span>查看存折明细 ›</span></button>
+          <a class="balance-open" id="openLedger" href="#page-ledger" aria-label="查看银行存折明细"><span>查看存折明细 ›</span></a>
           <button class="add-button" id="addHome"><svg><use href="#i-plus"/></svg>存入一本书</button>
         </div>
         <aside class="mobile-install" id="installPanel"><div><strong>安装到手机桌面</strong><p>随时打开知识银行，首次联网后可离线使用。</p></div><button class="outline-button" id="installApp" type="button">安装应用</button></aside>
@@ -156,10 +156,10 @@
     </form>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="./js/data.js"></script>
-  <script src="./js/scanner.js"></script>
-  <script src="./js/app.js"></script>
+  <script src="./js/data.js?v=7"></script>
+  <script src="./js/scanner.js?v=7"></script>
+  <script src="./js/app.js?v=7"></script>
 <dialog id="installDialog"><div class="dialog-heading"><h2>安装知识银行</h2><button class="close" id="closeInstall" aria-label="关闭" type="button">×</button></div><p id="installHelp"></p><p class="muted">安装后请在家庭账户中恢复原来的 JSON 备份。</p><button class="submit-button" id="confirmInstallHelp" type="button">知道了</button></dialog>
-  <script src="./js/install.js"></script>
+  <script src="./js/install.js?v=7"></script>
 </body>
 </html>
