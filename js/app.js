@@ -121,21 +121,33 @@
     document.body.append(dialog); dialog.showModal();
   }
   function renderLedger(list) {
-    const ledger=$("ledgerEntries"), credits=Bank.credits(account), byEntry=new Map();
+    const ledger=$("ledgerEntries"), credits=Bank.credits(account), byEntry=new Map(), running=new Map(), sums={};
     for (const c of credits) byEntry.set(c.entryId,(byEntry.get(c.entryId)||0)+Math.round(c.price*100));
     ledger.replaceChildren();
-    for (const e of list) {
+    const ordered=[...list].sort((a,b)=>a.date.localeCompare(b.date));
+    for (const e of ordered) {
+      const credit=byEntry.get(e.id)||0;
+      sums[e.currency]=(sums[e.currency]||0)+credit;
+      running.set(e.id,sums[e.currency]/100);
       const row=make("tr"), title=make("td"), link=make("button","ledger-book",""+e.title);
       link.type="button"; link.addEventListener("click",()=>showLedgerEntry(e)); title.append(link);
-      const amount=make("td","ledger-amount",money((byEntry.get(e.id)||0)/100,e.currency));
-      if (!byEntry.has(e.id)) amount.append(make("small","","重读"));
-      row.append(make("td","ledger-date",formatDate(e.date)),title,make("td","",e.author || "—"),amount);
+      const date=make("td","ledger-date",e.date.slice(5).replace("-","/"));
+      date.title=e.date; date.setAttribute("aria-label",e.date);
+      row.append(date,title,make("td","ledger-author",e.author||"—"),
+        make("td","ledger-price",money(e.price,e.currency)),
+        make("td","ledger-cumulative",money(running.get(e.id),e.currency)));
       ledger.append(row);
     }
     if (!list.length) {
-      const row=make("tr"), cell=make("td","empty","还没有阅读流水，试试存入一本书。");
-      cell.colSpan=4; row.append(cell); ledger.append(row);
+      const row=make("tr"), cell=make("td","empty","还没有阅读记录，存入第一本书吧。");
+      cell.colSpan=5; row.append(cell); ledger.append(row);
     }
+    $("ledgerBalances").replaceChildren(...Object.entries(Bank.totals(account)).map(([currency,amount])=>{
+      const balance=make("strong","ledger-balance",money(amount,currency));
+      balance.setAttribute("aria-label",(Bank.currencies[currency]||currency)+"累计阅读财富 "+money(amount,currency));
+      return balance;
+    }));
+    $("ledgerCount").textContent=String(readings(list));
   }
   function coverFor(e) {
     const placeholder=make("div","cover cover-placeholder",e.title);
@@ -535,7 +547,7 @@
   }
   window.addEventListener("hashchange",syncLedgerLocation);
   $("ledgerBack").addEventListener("click",()=>showPage("home"));
-  $("viewAll").addEventListener("click",()=>showPage("shelf"));
+  $("ledgerScan").addEventListener("click",()=>{openBook(); $("scanButton").click();});
   $("addHome").addEventListener("click",()=>openBook());
   $("addShelf").addEventListener("click",()=>openBook());
   $("addMember").addEventListener("click",()=>openMember());
@@ -624,6 +636,17 @@
   });
   render();
   syncLedgerLocation();
+  const welcomeScreen=$("welcomeScreen");
+  let welcomeClosed=false;
+  const closeWelcome=()=>{
+    if(welcomeClosed)return;
+    welcomeClosed=true;
+    welcomeScreen.classList.add("welcome-hidden");
+    $("skipWelcome").disabled=true;
+    setTimeout(()=>welcomeScreen.remove(),260);
+  };
+  $("skipWelcome").addEventListener("click",closeWelcome);
+  setTimeout(closeWelcome,1500);
   if ("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost" || location.hostname==="127.0.0.1"))
     navigator.serviceWorker.register("./service-worker.js",{updateViaCache:"none"}).catch(e=>console.warn("离线服务注册失败",e));
 })();
