@@ -192,26 +192,59 @@ textarea:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   .report-content { padding: 9px; }
 }
 
-.passbook-ledger { margin-top: 22px; }
-.ledger-hint { margin: 0 0 10px; font-size: 13px; }
-.passbook-table-wrap { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: white; }
+.passbook-ledger { width: min(760px, 100%); margin: 8px auto 28px; }
+.ledger-paper { padding: clamp(18px,4vw,34px); background: #fffdf7; border-radius: 14px; box-shadow: 0 8px 28px #40391f18; }
+.ledger-brand { text-align: center; margin: 0 0 28px; }
+.welcome-message { max-width: 700px; margin: 8px 0 18px; color: var(--muted); font-size: 15px; line-height: 1.8; }
+.welcome-screen { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at 50% 38%, #fffdf7, #e8eee7 78%); opacity: 1; transition: opacity .26s ease; }
+.welcome-screen.welcome-hidden { opacity: 0; pointer-events: none; }
+.welcome-card { width: min(520px,100%); text-align: center; }
+.welcome-book { width: 66px; height: 66px; display: grid; place-items: center; margin: 0 auto 20px; border-radius: 20px; background: var(--green); color: #fffdf7; font-size: 28px; font-weight: 700; box-shadow: 0 8px 24px #183e3422; }
+.welcome-brand { margin: 0; color: var(--green); font-size: 18px; font-weight: 700; letter-spacing: .12em; }
+.welcome-eyebrow { margin: 12px 0 8px; color: var(--muted); font-size: 11px; letter-spacing: .2em; }
+.welcome-card h1 { margin: 0; color: var(--green); font-size: clamp(24px,6vw,34px); line-height: 1.45; }
+.welcome-card > p:not(.welcome-brand):not(.welcome-eyebrow) { margin: 14px auto 24px; color: var(--muted); line-height: 1.9; max-width: 430px; }
+.welcome-card button { border: 0; border-radius: 999px; background: var(--green); color: white; padding: 12px 28px; font-size: 15px; font-weight: 650; }
+@media (prefers-reduced-motion: reduce) { .welcome-screen { transition: none; } }
+.ledger-brand h1 { margin: 0; color: var(--green); font-size: clamp(23px,5vw,32px); letter-spacing: .16em; }
+.ledger-brand .eyebrow { margin: 4px 0; }
+.ledger-motto { margin: 12px 0 0; color: var(--green); letter-spacing: .12em; font-size: 14px; }
+.passbook-table-wrap { border-bottom: 2px solid var(--green); background: #fff8df; }
 .passbook-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14px; }
-.passbook-table th, .passbook-table td { padding: 12px 10px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
-.passbook-table th { color: var(--green); background: #e5eee6; font-weight: 650; }
-.passbook-table th:nth-child(1) { width: 23%; }
-.passbook-table th:nth-child(2) { width: 32%; }
-.passbook-table th:nth-child(3) { width: 21%; }
-.passbook-table th:nth-child(4) { width: 24%; text-align: right; }
-.passbook-table td { border-top: 1px solid var(--line); }
-.ledger-date, .ledger-amount { font-variant-numeric: tabular-nums; }
-.passbook-table .ledger-amount { text-align: right; color: var(--green); font-weight: 650; }
-.ledger-amount small { display: block; color: var(--muted); font-weight: 400; }
-.ledger-book { border: 0; padding: 0; background: transparent; color: var(--green); text-align: left; font: inherit; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.passbook-table th, .passbook-table td { padding: 12px 9px; text-align: left; vertical-align: middle; overflow-wrap: anywhere; border-right: 1px solid #e8dfc6; }
+.passbook-table th:last-child, .passbook-table td:last-child { border-right: 0; }
+.passbook-table th { color: white; background: #28584b; font-weight: 650; text-align: center; }
+.passbook-table th:nth-child(1) { width: 14%; }
+.passbook-table th:nth-child(2) { width: 28%; }
+.passbook-table th:nth-child(3) { width: 20%; }
+.passbook-table th:nth-child(4) { width: 19%; }
+.passbook-table th:nth-child(5) { width: 19%; }
+.passbook-table tbody tr:nth-child(odd) { background: #fff8df; }
+.passbook-table tbody tr:nth-child(even) { background: #f4e9ce; }
+.passbook-table tbody td { border-top: 1px solid #e8dfc6; }
+.ledger-date { text-align: center !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ledger-price, .ledger-cumulative { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.passbook-table .ledger-cumulative { color: var(--green); font-weight: 700; }
+.ledger-book { border: 0; padding: 0; background: transparent; color: #182a25; text-align: left; font: inherit; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.ledger-author { overflow-wrap: anywhere; }
+.ledger-total { min-height: 88px; display: flex; justify-content: flex-end; align-items: center; gap: 28px; padding: 14px 10px; border-top: 3px double var(--green); background: #f1f6f2; color: var(--green); }
+.ledger-total-label { display: grid; gap: 10px; text-align: right; }
+.ledger-total-label strong { font-size: 17px; }
+.ledger-total-label span { font-size: 13px; }
+.ledger-balances { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 16px; }
+.ledger-balance { font-size: 20px; white-space: nowrap; }
+.ledger-scan-button { width: 100%; margin-top: 26px; border: 0; border-radius: 10px; padding: 15px; background: #28584b; color: #fffdf7; font-size: 16px; font-weight: 650; }
+.ledger-scan-button span { font-size: 22px; vertical-align: -1px; }
+.ledger-closing { margin: 20px 0 0; text-align: center; color: #8a8273; letter-spacing: .08em; font-size: 13px; }
 .ledger-detail { padding: 12px 0; overflow-wrap: anywhere; }
 .ledger-detail p { margin: 6px 0; }
 @media (max-width: 480px) {
-  .passbook-table { font-size: 12px; }
-  .passbook-table th, .passbook-table td { padding: 10px 5px; }
+  .ledger-paper { padding: 14px 10px; }
+  .ledger-brand { margin-bottom: 20px; }
+  .passbook-table { font-size: 11px; }
+  .passbook-table th, .passbook-table td { padding: 10px 4px; }
+  .ledger-balance { font-size: 16px; }
+  .ledger-total { gap: 12px; }
 }
 #page-ledger:target { display: block; }
 .shell:has(#page-ledger:target) .page:not(#page-ledger) { display: none; }
