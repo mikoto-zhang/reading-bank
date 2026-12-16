@@ -63,6 +63,13 @@ const Bank = (() => {
       else s.entries.push(entry);
     });
   }
+  function deleteEntry(id) {
+    update(s => {
+      const index = s.entries.findIndex(e => e.id === id);
+      if (index < 0) throw new Error("找不到要取消的记录。");
+      s.entries.splice(index, 1);
+    });
+  }
   function setTimer(timer) { update(s => { s.timer = timer; }); }
   function saveSession(session) {
     update(s => {
@@ -165,7 +172,7 @@ const Bank = (() => {
       cents[c.currency] = (cents[c.currency] || 0) + Math.round(c.price * 100);
     return Object.fromEntries(Object.entries(cents).map(([k,v]) => [k,v/100]));
   }
-  return { init, day, uid, categories, currencies, workKey, addEntry, saveMember, setCover, entriesFor,
+  return { init, day, uid, categories, currencies, workKey, addEntry, deleteEntry, saveMember, setCover, entriesFor,
     setTimer, saveSession, elapsed, restore,
     credits, totals, get state() { return state; }, exportData: () => {
       const result=clone(state);
