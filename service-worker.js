@@ -1,9 +1,9 @@
 const PREFIX = "reading-bank-" + self.registration.scope;
-const CACHE = PREFIX + "mobile-v6";
-const FILES = ["./index.html","./css/style.css","./js/data.js","./js/scanner.js",
-  "./js/app.js","./js/install.js","./manifest.json","./icons/icon-180.png","./icons/icon-192.png","./icons/icon-512.png"];
+const CACHE = PREFIX + "mobile-v7";
+const FILES = ["./index.html","./css/style.css?v=7","./js/data.js?v=7","./js/scanner.js?v=7",
+  "./js/app.js?v=7","./js/install.js?v=7","./manifest.json","./icons/icon-180.png","./icons/icon-192.png","./icons/icon-512.png"];
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES.map(path => new Request(new URL(path,self.registration.scope),{cache:"reload"})))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", event => {
   event.waitUntil(caches.keys().then(keys => Promise.all(
