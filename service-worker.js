@@ -1,5 +1,5 @@
 const PREFIX = "reading-bank-" + self.registration.scope;
-const CACHE = PREFIX + "mobile-v3";
+const CACHE = PREFIX + "mobile-v4";
 const FILES = ["./index.html","./css/style.css","./js/data.js","./js/scanner.js",
   "./js/app.js","./js/install.js","./manifest.json","./icons/icon-180.png","./icons/icon-192.png","./icons/icon-512.png"];
 self.addEventListener("install", event => {
