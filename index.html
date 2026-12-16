@@ -8,10 +8,20 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./icons/icon-180.png">
   <link rel="icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="./css/style.css?v=7">
+  <link rel="stylesheet" href="./css/style.css?v=8">
   <title>思齐的知识银行</title>
 </head>
 <body>
+  <section class="welcome-screen" id="welcomeScreen" aria-label="欢迎页">
+    <div class="welcome-card">
+      <div class="welcome-book" aria-hidden="true">读</div>
+      <p class="welcome-brand">思齐的知识银行</p>
+      <p class="welcome-eyebrow">YOUR READING JOURNEY</p>
+      <h1>欢迎进入您的私人阅读银行</h1>
+      <p>再次开启阅读之旅，让每一份阅读积累都成为看得见的财富。愿每一次翻页，都积蓄成长的力量。</p>
+      <button id="skipWelcome" type="button">开始阅读之旅</button>
+    </div>
+  </section>
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v13"/></symbol>
     <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3Z"/></symbol>
@@ -36,7 +46,7 @@
     </nav>
     <main>
       <section class="page active" id="page-home">
-        <div class="section-heading"><div><p class="eyebrow">READING PASSBOOK</p><h1>阅读存折</h1></div><span class="date-label" id="today"></span></div>
+        <div class="section-heading"><div><p class="eyebrow">WELCOME TO YOUR READING BANK</p><h1>欢迎进入您的私人阅读银行</h1><p class="welcome-message">再次开启阅读之旅，让每一份阅读积累都成为看得见的财富。愿每一次翻页，都积蓄成长的力量。</p></div><span class="date-label" id="today"></span></div>
         <div class="balance-card">
           <div class="balance-art" aria-hidden="true"><svg viewBox="0 0 160 120"><path d="M80 38C60 23 38 21 15 28v61c23-7 45-4 65 11 20-15 42-18 65-11V28c-23-7-45-5-65 10Zm0 0v62M28 41c17-3 31 0 43 7m18 0c12-7 26-10 43-7M28 53c17-3 31 0 43 7m18 0c12-7 26-10 43-7"/></svg></div>
           <div class="balance-content"><p class="card-kicker">累计知识储蓄</p><div id="balances" class="balances"></div>
@@ -54,16 +64,24 @@
       </section>
       <section class="page" id="page-ledger">
         <button class="text-button ledger-back" id="ledgerBack" type="button">← 返回存折首页</button>
-        <section class="passbook-ledger" aria-labelledby="ledgerTitle">
-          <div class="section-heading compact"><div><p class="eyebrow">PASSBOOK TRANSACTIONS</p><h2 id="ledgerTitle">银行存折流水</h2></div>
-            <button class="text-button" id="viewAll">查看书架 →</button></div>
-          <p class="muted ledger-hint">按日期查看全部流水。点击书名可编辑或取消记录。</p>
+        <section class="passbook-ledger ledger-paper" aria-labelledby="ledgerTitle">
+          <header class="ledger-brand">
+            <h1 id="ledgerTitle">思齐的知识银行</h1>
+            <p class="eyebrow">READING PASSBOOK</p>
+            <p class="ledger-motto">让阅读的财富看得见。</p>
+          </header>
           <div class="passbook-table-wrap">
             <table class="passbook-table">
-              <thead><tr><th scope="col">日期</th><th scope="col">书名</th><th scope="col">作者</th><th scope="col">金额</th></tr></thead>
+              <thead><tr><th scope="col">日期</th><th scope="col">书名</th><th scope="col">作者</th><th scope="col">定价</th><th scope="col">累计</th></tr></thead>
               <tbody id="ledgerEntries"></tbody>
             </table>
+            <div class="ledger-total">
+              <div class="ledger-total-label"><strong>阅读财富</strong><span>累计阅读 <b id="ledgerCount">0</b> 册</span></div>
+              <div id="ledgerBalances" class="ledger-balances"></div>
+            </div>
           </div>
+          <button class="ledger-scan-button" id="ledgerScan" type="button"><span aria-hidden="true">＋</span> 扫码存书</button>
+          <p class="ledger-closing">愿你的阅读财富，与日俱增。</p>
         </section>
       </section>
       <section class="page" id="page-shelf">
@@ -156,10 +174,10 @@
     </form>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="./js/data.js?v=7"></script>
-  <script src="./js/scanner.js?v=7"></script>
-  <script src="./js/app.js?v=7"></script>
+  <script src="./js/data.js?v=8"></script>
+  <script src="./js/scanner.js?v=8"></script>
+  <script src="./js/app.js?v=8"></script>
 <dialog id="installDialog"><div class="dialog-heading"><h2>安装知识银行</h2><button class="close" id="closeInstall" aria-label="关闭" type="button">×</button></div><p id="installHelp"></p><p class="muted">安装后请在家庭账户中恢复原来的 JSON 备份。</p><button class="submit-button" id="confirmInstallHelp" type="button">知道了</button></dialog>
-  <script src="./js/install.js?v=7"></script>
+  <script src="./js/install.js?v=8"></script>
 </body>
 </html>
