@@ -149,7 +149,10 @@ textarea { width: 100%; resize: vertical; min-height: 58px; font: inherit; color
 textarea:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .ledger-row { align-items: center; }
 .ledger-row small { display: block; }
-.ledger-actions { flex-shrink: 0; }
+.ledger-actions { flex-shrink: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.delete-button { color: #a33630; }
+.record-dialog .entry { gap: 12px; }
+.record-dialog .dialog-heading h2 { overflow-wrap: anywhere; }
 .category-row { padding: 4px 0 10px; }
 .category-track { height: 9px; border-radius: 8px; background: #e7ece2; overflow: hidden; }
 .category-bar { height: 100%; background: var(--green); border-radius: inherit; }
