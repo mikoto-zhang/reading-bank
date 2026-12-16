@@ -42,6 +42,7 @@
           <div class="balance-content"><p class="card-kicker">累计知识储蓄</p><div id="balances" class="balances"></div>
             <p class="balance-note">按已读图书定价累计 · 各币种分别计算</p>
           </div>
+          <button class="balance-open" id="openLedger" type="button" aria-label="查看银行存折明细"><span>查看存折明细 ›</span></button>
           <button class="add-button" id="addHome"><svg><use href="#i-plus"/></svg>存入一本书</button>
         </div>
         <aside class="mobile-install" id="installPanel"><div><strong>安装到手机桌面</strong><p>随时打开知识银行，首次联网后可离线使用。</p></div><button class="outline-button" id="installApp" type="button">安装应用</button></aside>
@@ -50,6 +51,9 @@
         <div class="summary-line"><span>本月新增知识储蓄</span><strong id="monthSavings"></strong></div>
         <div class="goal-line" id="goalLine"><div class="summary-line"><span>年度阅读目标</span><strong id="goalText"></strong></div>
           <progress id="goalProgress" max="100" value="0" aria-label="年度阅读目标进度"></progress></div>
+      </section>
+      <section class="page" id="page-ledger">
+        <button class="text-button ledger-back" id="ledgerBack" type="button">← 返回存折首页</button>
         <section class="passbook-ledger" aria-labelledby="ledgerTitle">
           <div class="section-heading compact"><div><p class="eyebrow">PASSBOOK TRANSACTIONS</p><h2 id="ledgerTitle">银行存折流水</h2></div>
             <button class="text-button" id="viewAll">查看书架 →</button></div>
