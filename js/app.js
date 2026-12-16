@@ -70,14 +70,6 @@
     const goal=account==="all" ? members().reduce((n,m)=>n+m.goal,0) : person(account).goal;
     $("goalText").textContent=yearCount+" / "+goal+" 次";
     $("goalProgress").value=Math.min(100,yearCount/goal*100);
-    const recent=$("recentEntries"); recent.replaceChildren();
-    for (const e of list.slice(0,5)) {
-      const row=make("div","entry"), info=make("div");
-      info.append(make("strong","",e.title),make("small","",formatDate(e.date)+" · "+e.author+" · "+readerNames(e)));
-      row.append(info,make("span","amount",money(e.price,e.currency)));
-      recent.append(row);
-    }
-    if (!list.length) recent.append(make("p","empty","还没有阅读记录，试试存入一本书。"));
     renderLedger(list);
   }
   function cancelRecord(e, afterDelete) {
@@ -111,23 +103,37 @@
     dialog.addEventListener("close",()=>dialog.remove(),{once:true});
     document.body.append(dialog); dialog.showModal();
   }
+  function showLedgerEntry(e) {
+    const dialog=make("dialog","record-dialog"), heading=make("div","dialog-heading");
+    const close=make("button","close","关闭"); close.type="button";
+    close.addEventListener("click",()=>dialog.close());
+    heading.append(make("h2","","阅读流水详情"),close);
+    const detail=make("div","ledger-detail");
+    detail.append(make("strong","",e.title),make("p","",formatDate(e.date)+" · "+(e.author || "作者未填写")),
+      make("p","",money(e.price,e.currency)+" · "+readerNames(e)));
+    const actions=make("div","ledger-actions");
+    const edit=make("button","outline-button","编辑记录"); edit.type="button";
+    edit.addEventListener("click",()=>{dialog.close(); openBook(e,true);});
+    actions.append(edit,cancelButton(e,()=>dialog.close()));
+    dialog.append(heading,detail,actions);
+    dialog.addEventListener("close",()=>dialog.remove(),{once:true});
+    document.body.append(dialog); dialog.showModal();
+  }
   function renderLedger(list) {
-    const ledger=$("ledgerEntries"), credits=Bank.credits(account), byEntry=new Map(), running=new Map(), sums={};
+    const ledger=$("ledgerEntries"), credits=Bank.credits(account), byEntry=new Map();
     for (const c of credits) byEntry.set(c.entryId,(byEntry.get(c.entryId)||0)+Math.round(c.price*100));
-    for (const e of [...list].sort((a,b)=>a.date.localeCompare(b.date))) {
-      sums[e.currency]=(sums[e.currency]||0)+(byEntry.get(e.id)||0);
-      running.set(e.id,sums[e.currency]/100);
-    }
     ledger.replaceChildren();
     for (const e of list) {
-      const row=make("div","entry ledger-row"), info=make("div"), actions=make("div","ledger-actions");
-      info.append(make("strong","",e.title),make("small","",formatDate(e.date)+" · "+readerNames(e)));
-      const credit=byEntry.get(e.id)||0;
-      info.append(make("small","", (byEntry.has(e.id)?"入账 "+money(credit/100,e.currency):"重读 · 无新增额度")+
-        " · 余额 "+money(running.get(e.id),e.currency)));
-      const edit=make("button","outline-button","编辑");
-      edit.type="button"; edit.addEventListener("click",()=>openBook(e,true));
-      actions.append(edit,cancelButton(e)); row.append(info,actions); ledger.append(row);
+      const row=make("tr"), title=make("td"), link=make("button","ledger-book",""+e.title);
+      link.type="button"; link.addEventListener("click",()=>showLedgerEntry(e)); title.append(link);
+      const amount=make("td","ledger-amount",money((byEntry.get(e.id)||0)/100,e.currency));
+      if (!byEntry.has(e.id)) amount.append(make("small","","重读"));
+      row.append(make("td","ledger-date",formatDate(e.date)),title,make("td","",e.author || "—"),amount);
+      ledger.append(row);
+    }
+    if (!list.length) {
+      const row=make("tr"), cell=make("td","empty","还没有阅读流水，试试存入一本书。");
+      cell.colSpan=4; row.append(cell); ledger.append(row);
     }
   }
   function coverFor(e) {
