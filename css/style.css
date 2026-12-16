@@ -192,6 +192,27 @@ textarea:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   .report-content { padding: 9px; }
 }
 
+.passbook-ledger { margin-top: 22px; }
+.ledger-hint { margin: 0 0 10px; font-size: 13px; }
+.passbook-table-wrap { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: white; }
+.passbook-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14px; }
+.passbook-table th, .passbook-table td { padding: 12px 10px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.passbook-table th { color: var(--green); background: #e5eee6; font-weight: 650; }
+.passbook-table th:nth-child(1) { width: 23%; }
+.passbook-table th:nth-child(2) { width: 32%; }
+.passbook-table th:nth-child(3) { width: 21%; }
+.passbook-table th:nth-child(4) { width: 24%; text-align: right; }
+.passbook-table td { border-top: 1px solid var(--line); }
+.ledger-date, .ledger-amount { font-variant-numeric: tabular-nums; }
+.passbook-table .ledger-amount { text-align: right; color: var(--green); font-weight: 650; }
+.ledger-amount small { display: block; color: var(--muted); font-weight: 400; }
+.ledger-book { border: 0; padding: 0; background: transparent; color: var(--green); text-align: left; font: inherit; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.ledger-detail { padding: 12px 0; overflow-wrap: anywhere; }
+.ledger-detail p { margin: 6px 0; }
+@media (max-width: 480px) {
+  .passbook-table { font-size: 12px; }
+  .passbook-table th, .passbook-table td { padding: 10px 5px; }
+}
 .mobile-install { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; margin:16px 0; border:1px solid var(--line); border-radius:12px; background:#f4f5ec; }
 .mobile-install strong { color:var(--green); }
 .mobile-install p { color:var(--muted); font-size:14px; margin:3px 0 0; }
